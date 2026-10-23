@@ -1,7 +1,7 @@
 ---
 title: "TP-Link Archer C7 v5 Firmware Analysis Part 2: Firmware Extraction and Filesystem Analysis"
 date: 2026-10-22
-draft: true
+draft: false
 tags:
   - firmware
   - reverse-engineering
