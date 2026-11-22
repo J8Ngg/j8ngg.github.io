@@ -1,0 +1,15 @@
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+{{ if eq . "mark" }}
+  <rect x="1" y="1" width="22" height="22" rx="5"/><circle cx="16.2" cy="7.5" r="1.7" fill="currentColor" stroke="none"/><path d="m3.5 17 6-9 4.3 6.4 2.2-3 4.4 5.6M5 19h14"/>
+{{ else if eq . "pin" }}
+  <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/>
+{{ else if eq . "compass" }}
+  <circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5z"/>
+{{ else if eq . "folder" }}
+  <path d="M3 6a1 1 0 0 1 1-1h6l2 2h8a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>
+{{ else if eq . "mountain" }}
+  <path d="m2 19 7-12 4.5 7 2.5-4 6 9zM7 11l2 2 2-2"/>
+{{ else if eq . "waves" }}
+  <path d="M2 7q3-3 6 0t6 0t8 0M2 12q3-3 6 0t6 0t8 0M2 17q3-3 6 0t6 0t8 0"/>
+{{ end }}
+</svg>

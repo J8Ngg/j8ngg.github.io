@@ -1,0 +1,12 @@
+role: Information Security & Compliance Intern
+employer: Las Vegas Valley Water District
+school: University of Nevada, Las Vegas
+degree: B.S. in Cybersecurity
+certifications:
+  - { name: Foundational Cybersecurity Technologies, short: GFACT, issuer: GIAC, status: Earned, image: giac-gfact.png }
+  - { name: Tech+, issuer: CompTIA, status: Earned, image: comptia-tech-plus.svg }
+  - { name: Network+, issuer: CompTIA, status: Earned, image: comptia-network-plus.svg }
+  - { name: Security+, issuer: CompTIA, status: Earned, image: comptia-security-plus.svg }
+  - { name: CySA+, issuer: CompTIA, status: Earned, image: comptia-cysa-plus.svg }
+  - { name: PT1, issuer: TryHackMe, status: Earned, image: tryhackme-pt1.svg }
+  - { name: Security Essentials, short: GSEC, issuer: GIAC, status: In Progress, image: giac-gsec-272.png }

@@ -1,72 +1,63 @@
-{{ $author := .Site.Params.Author }}
-{{ $profile := resources.Get $author.image }}
-{{ $profileSmall := $profile }}
-{{ $profileLarge := $profile }}
-{{ with $profile }}
-  {{ $profileSmall = .Resize "320x webp q90" }}
-  {{ $profileLarge = .Resize "480x webp q90" }}
-{{ end }}
+{{ $j := hugo.Data.journey }}
+{{ $sky := resources.Get "journey/las-vegas-1600.webp" }}
+{{ $smallSky := resources.Get "journey/las-vegas-800.webp" }}
+<div class="journey-world">
+  <section class="vegas" id="las-vegas" aria-labelledby="intro-title">
+    <div class="vegas-scene" aria-hidden="true">
+      <picture><source media="(max-width: 650px)" srcset="{{ $smallSky.RelPermalink }}"><img class="vegas-view nozoom" src="{{ $sky.RelPermalink }}" alt="" fetchpriority="high" width="1600" height="696"></picture>
+      <div class="vegas-shade"></div>
+    </div>
+    <div class="journey-wrap vegas-content">
+      <p class="atlas-label brass">{{ partial "journey/symbol.html" "pin" }} Las Vegas, Nevada</p>
+      <h1 id="intro-title"><span>Hey, I'm</span> Jonathan Garcia.</h1>
+      <div class="vegas-bio">
+        <p>Cybersecurity student at the {{ $j.school }}.</p>
+        <p>{{ $j.role }} at the {{ $j.employer }}.</p>
+      </div>
+      <p class="vegas-note">I study how devices work, learn from the people who defend them, and write down what I find.</p>
+      <div class="vegas-actions">
+        <a class="atlas-button primary" href="#experience">{{ partial "journey/symbol.html" "compass" }}Explore My Journey</a>
+        <a class="atlas-button" href="#projects">{{ partial "journey/symbol.html" "folder" }}View My Work</a>
+      </div>
+    </div>
+    <div class="journey-wrap route-strip"><nav aria-label="Journey stops">
+      <a href="#las-vegas" aria-current="location">Las Vegas</a><i aria-hidden="true"></i><a href="#experience">Lake Mead</a><i aria-hidden="true"></i><a href="#projects">My Work</a>
+    </nav></div>
+  </section>
 
-<article class="portfolio-hero" aria-labelledby="portfolio-title">
-  <div class="portfolio-hero__visual" aria-hidden="true">
-    <span class="portfolio-hero__grid"></span>
-    <span class="portfolio-hero__shape portfolio-hero__shape--one"></span>
-    <span class="portfolio-hero__shape portfolio-hero__shape--two"></span>
-    <span class="portfolio-hero__shape portfolio-hero__shape--three"></span>
-    <span class="portfolio-hero__shape portfolio-hero__shape--four"></span>
-    <span class="portfolio-hero__trace portfolio-hero__trace--one"></span>
-    <span class="portfolio-hero__trace portfolio-hero__trace--two"></span>
-  </div>
-
-  <div class="portfolio-hero__content">
-    <p class="portfolio-hero__eyebrow">
-      <span aria-hidden="true"></span>
-      Security research portfolio
-    </p>
-
-    {{ with $profile }}
-      <div class="portfolio-hero__portrait">
-        <div class="portfolio-hero__portrait-inner">
-          <img
-            class="nozoom"
-            src="{{ $profileSmall.RelPermalink }}"
-            srcset="{{ $profileSmall.RelPermalink }} 320w, {{ $profileLarge.RelPermalink }} 480w"
-            sizes="(max-width: 640px) 144px, 176px"
-            width="240"
-            height="240"
-            alt="Jonathan Garcia profile mark"
-            loading="eager"
-            decoding="async"
-            fetchpriority="high">
+  <section class="overlook" id="experience" aria-labelledby="experience-title">
+    <div class="lake-scene" aria-hidden="true">
+      {{ range slice "canyon" "ledge" }}{{ with resources.Get (printf "journey/%s.svg" .) }}<img src="{{ .RelPermalink }}" class="nozoom rock-{{ .Name | path.BaseName }}" width="1600" height="760" alt="">{{ end }}{{ end }}
+    </div>
+    <div class="journey-wrap overlook-content">
+      <p class="atlas-label brass">{{ partial "journey/symbol.html" "waves" }} Lake Mead, Nevada</p>
+      <h2 id="experience-title">My journey</h2>
+      <div class="overlook-copy">
+        <p class="atlas-label">Current role</p>
+        <h3>{{ $j.role }}</h3>
+        <p class="institution">{{ $j.employer }}</p>
+        <p>At the water district, I’m learning how information security and compliance fit together in public service. It gives me a practical context for studying risk assessment, security operations, and defensive investigation.</p>
+        <div class="education">
+          <p class="atlas-label">Education · In progress</p>
+          <h3>{{ $j.degree }}</h3><p class="institution">{{ $j.school }} (UNLV)</p>
         </div>
       </div>
-    {{ end }}
+    </div>
+  </section>
 
-    <h1 id="portfolio-title">{{ $author.name | default .Site.Title }}</h1>
-    {{ with $author.headline }}
-      <div class="portfolio-hero__headline">{{ . | markdownify }}</div>
-    {{ end }}
-
-    {{ with $author.links }}
-      <nav class="portfolio-hero__links" aria-label="Jonathan Garcia on the web">
-        {{ range $links := . }}
-          {{ range $name, $url := $links }}
-            {{ $label := $name | title }}
-            {{ if eq $name "github" }}{{ $label = "GitHub" }}{{ end }}
-            {{ if eq $name "linkedin" }}{{ $label = "LinkedIn" }}{{ end }}
-            <a href="{{ $url | safeURL }}" target="_blank" rel="me noopener noreferrer">
-              <span aria-hidden="true">{{ partial "icon.html" $name }}</span>
-              <span>{{ $label }}</span>
-            </a>
-          {{ end }}
-        {{ end }}
-      </nav>
-    {{ end }}
-
-    {{ with .Content }}
-      <section class="portfolio-hero__body prose prose-invert">{{ . }}</section>
-    {{ end }}
-  </div>
-
-  <div class="portfolio-hero__divider" aria-hidden="true"><span></span></div>
-</article>
+  <section class="trail" id="certifications" aria-labelledby="cert-title">
+    <div class="journey-wrap trail-layout">
+      <div class="trail-title"><p class="atlas-label brass">{{ partial "journey/symbol.html" "mountain" }} Canyon trail</p><h2 id="cert-title">Certifications</h2>
+      <p>From computing fundamentals to defensive analysis, these are the credentials I’ve earned along the way.</p><p class="trail-hint" hidden>Drag a medallion to rotate it, or use the arrow keys when it has focus.</p></div>
+      <div class="trail-collection">
+      <h3 class="trail-sign">Earned credentials</h3>
+      <ol class="credential-path">
+        {{ range where $j.certifications "status" "Earned" }}<li>{{ partial "journey/medallion.html" . }}</li>{{ end }}
+      </ol>
+      <div class="study-stop"><h3 class="trail-sign">Currently studying</h3>
+        {{ range where $j.certifications "status" "In Progress" }}{{ partial "journey/medallion.html" . }}{{ end }}
+      </div></div>
+    </div>
+  </section>
+</div>
+{{ partial "journey/work.html" . }}

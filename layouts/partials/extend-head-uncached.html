@@ -1,0 +1,7 @@
+{{ if .IsHome }}
+  {{ range resources.Match "journey/fonts/*-OFL.txt" }}{{ .Publish }}{{ end }}
+  {{ $style := resources.Get "css/journey.css" | resources.ExecuteAsTemplate "css/journey-built.css" . | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $style.RelPermalink }}">
+  {{ $script := resources.Get "js/journey.js" | minify | fingerprint }}
+  <script defer src="{{ $script.RelPermalink }}"></script>
+{{ end }}

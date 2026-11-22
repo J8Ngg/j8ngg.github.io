@@ -1,0 +1,19 @@
+{{ $label := printf "%s %s" .issuer .name }}
+{{ with .short }}{{ $label = printf "%s (%s)" $label . }}{{ end }}
+{{ $id := .image | path.BaseName }}
+<article class="milestone{{ if eq .status "In Progress" }} studying{{ end }}" data-coin data-label="{{ $label }}, {{ .status }}">
+  <div class="coin-stage" aria-hidden="true">
+    <div class="coin" aria-hidden="true">
+      <div class="coin-edge">{{ range seq 0 31 }}<i style="--angle:{{ mul . 11.25 }}deg"></i>{{ end }}</div>
+      <div class="coin-face coin-front"><img class="nozoom" src="{{ printf "images/certifications/%s" .image | relURL }}" alt="" draggable="false" loading="lazy" width="108" height="108">
+      {{ if eq .status "In Progress" }}<span class="front-status">In Progress</span>{{ end }}</div>
+      <div class="coin-face coin-back"><small>{{ .issuer }}</small><b>{{ .name }}</b><em>{{ .status }}</em></div>
+    </div>
+    <button type="button" class="coin-hit" hidden aria-label="Turn over {{ $label }}, {{ .status }}. Use arrow keys to rotate." aria-pressed="false"></button>
+  </div>
+  <div class="coin-caption">
+    <p class="coin-status">{{ .issuer }} <span> / </span> {{ .status }}</p>
+    <h4 id="{{ $id }}">{{ .name }}{{ with .short }} ({{ . }}){{ end }}</h4>
+    <div class="coin-actions" hidden><button type="button" data-flip aria-label="Show reverse of {{ $label }}, {{ .status }}">Show reverse</button><button type="button" data-reset aria-label="Reset view of {{ $label }}">Reset view</button></div>
+  </div>
+</article>

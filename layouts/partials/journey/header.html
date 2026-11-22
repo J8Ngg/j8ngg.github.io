@@ -1,0 +1,17 @@
+{{ $links := slice (dict "name" "About" "url" (relref . "/about")) }}
+{{ range slice "Experience" "Certifications" "Projects" "Writing" "Connect" }}
+  {{ $links = $links | append (dict "name" . "url" (printf "#%s" (lower .))) }}
+{{ end }}
+<header class="journey-header">
+  <div class="journey-wrap journey-bar">
+    <a class="journey-brand" href="#las-vegas">{{ partial "journey/symbol.html" "mark" }}<span>{{ site.Params.Author.name }}</span></a>
+    <nav class="journey-desktop" aria-label="Main navigation">{{ range $links }}<a href="{{ .url }}">{{ .name }}</a>{{ end }}</nav>
+    {{ if site.Params.enableSearch }}
+      <button type="button" class="journey-search" id="search-button" aria-label="Search this site">{{ partial "icon.html" "search" }}</button>
+    {{ end }}
+    <details class="journey-menu">
+      <summary aria-label="Navigation menu">{{ partial "icon.html" "bars" }} Menu</summary>
+      <nav aria-label="Mobile navigation">{{ range $links }}<a href="{{ .url }}">{{ .name }}</a>{{ end }}</nav>
+    </details>
+  </div>
+</header>

@@ -1,0 +1,224 @@
+@font-face {
+  font-family: "DM Sans";
+  src: url('{{ (resources.Get "journey/fonts/dm-sans.woff2").RelPermalink }}') format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Serif Text";
+  src: url('{{ (resources.Get "journey/fonts/dm-serif-text.woff2").RelPermalink }}') format("woff2");
+  font-display: swap;
+}
+.journey-home {
+  scroll-behavior: auto;
+  background: #101923;
+  scroll-padding-top: 5.5rem;
+}
+.journey {
+  --ink: #101c28;
+  --cream: #fff3df;
+  --muted: #c6cbd1;
+  --gold: #efbd85;
+  --line: #41505a;
+  --display: "DM Serif Text", Georgia, serif;
+  margin: 0;
+  color: var(--cream);
+  background: #101923;
+  font: 400 1rem/1.58 "DM Sans", system-ui, sans-serif;
+}
+.journey :focus-visible { outline: 3px solid #ffd191; outline-offset: 4px; }
+.journey [hidden] { display: none; }
+.journey-wrap { width: min(87%, 78rem); margin-inline: auto; }
+.journey h1,.journey h2,.journey h3,.journey h4,.journey p { margin: 0; }
+.journey h2 { font: 400 clamp(3.1rem,5.4vw,5.1rem)/1.06 var(--display); letter-spacing: -.046em; }
+.journey-skip { position: fixed; top: .5rem; left: 1rem; z-index: 80; background: var(--cream); color: var(--ink); padding: .6rem 1rem; transform: translateY(-150%); }
+.journey-skip:focus { transform: none; }
+.journey > .journey-header {
+  position: sticky; z-index: 45; top: 0;
+  color: #f2e8db; background: rgba(17, 21, 32,.97); border-bottom: 1px solid #52413e;
+}
+.journey > header::after { display: none; }
+.journey-bar { min-height: 4.5rem; display: flex; align-items: center; gap: 1.35rem; }
+.journey-brand { display: inline-flex; gap: .75rem; align-items: center; margin-right: auto; font-size: 1.15rem; font-weight: 700; letter-spacing: -.03em; }
+.journey-brand svg { width: 2.1rem; color: var(--gold); }
+.journey-desktop { display: flex; align-items: center; gap: clamp(.9rem,1.8vw,2.1rem); }
+.journey-header nav a,.journey-menu summary { font-size: .9rem; font-weight: 550; }
+.journey-desktop a { padding-block: .65rem; }
+.journey a:hover,.journey-header nav a[aria-current] { color: var(--gold); }
+.journey-header nav a[aria-current] { text-decoration: underline; text-underline-offset: .45em; }
+.journey-search { display: grid; place-items: center; height: 2.75rem; width: 2.75rem; color: #e2d4c3; }
+.journey-search .icon,.journey-menu .icon,.atlas-button .icon { width: 1rem; height: 1rem; }
+.journey-menu { display: none; }
+.journey-world { position: relative; background: linear-gradient(#1f2038 0%,#6c4c58 17%,#101c28 49%); }
+.vegas { position: relative; isolation: isolate; display: grid; align-content: center; min-height: clamp(39rem,85svh,54rem); }
+.vegas-scene { position: absolute; inset: 0 0 -13rem; z-index: -1; overflow: clip; pointer-events: none; mask-image: linear-gradient(black 68%,transparent 100%); }
+.vegas-view { position: absolute; width: 100%; height: calc(100% - 4rem); object-fit: cover; object-position: 77% 57%; transform-origin: 76% 50%; max-width: none; }
+.vegas-shade { position: absolute; inset: 0; background: linear-gradient(90deg,rgba(12,16,32,.95) 0%,rgba(15,18,37,.85) 26%,rgba(20,20,36,.55) 43%,transparent 70%),linear-gradient(0deg,#172036 2%,transparent 39%); }
+.vegas-content { padding-block: 4.2rem 8.8rem; }
+.journey .atlas-label,.coin-status,.entry-date,.trail-sign { font-family: "DM Sans",system-ui,sans-serif; font-weight: 650; letter-spacing: .16em; font-size: .78rem; line-height: 1.45; text-transform: uppercase; }
+.atlas-label { display: flex; gap: .55rem; align-items: center; }
+.atlas-label svg { width: 1.1rem; height: 1.1rem; }
+.brass { color: var(--gold); }
+.vegas h1 { font: 400 clamp(4rem,7.3vw,7.15rem)/1 var(--display); letter-spacing: -.063em; margin: 1.6rem 0 1.8rem; }
+.vegas h1 span { display: block; font: italic 400 clamp(1.9rem,3vw,2.9rem)/1.1 Georgia,serif; letter-spacing: -.04em; margin-bottom: .35rem; }
+.vegas-bio { max-width: 34rem; font-size: clamp(1.05rem,1.45vw,1.35rem); line-height: 1.47; font-weight: 530; text-wrap: pretty; }
+.vegas-bio p + p { margin-top: .38rem; }
+.vegas .vegas-note { max-width: 29rem; margin-top: 1rem; color: #e0d9da; text-wrap: pretty; }
+.vegas-actions,.connect-links { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.75rem; }
+.atlas-button { display: inline-flex; gap: .6rem; align-items: center; justify-content: center; padding: .76rem 1.15rem; font-size: .94rem; font-weight: 650; border-radius: .28rem; border: 1px solid #a2989a; background: #17202ce6; color: var(--cream); }
+.atlas-button svg { width: 1.05rem; height: 1.05rem; }
+.atlas-button.primary { background: var(--gold); border-color: var(--gold); color: #262029; }
+.atlas-button.primary:hover { color: #191a21; background: #ffd3a1; }
+.atlas-button:hover { border-color: var(--gold); }
+.route-strip { position: absolute; left: 0; right: 0; bottom: 2.1rem; z-index: 2; }
+.route-strip nav { display: inline-flex; align-items: center; gap: .7rem; color: #e6dfe0; }
+.route-strip a { display: inline-flex; align-items: center; gap: .5rem; padding: .65rem 0; font-size: .78rem; font-weight: 600; letter-spacing: .035em; }
+.route-strip a::before { content: ""; width: .43rem; height: .43rem; border-radius: 50%; border: 1px solid currentColor; }
+.route-strip a[aria-current] { color: #ffca8d; }
+.route-strip a[aria-current]::before { background: currentColor; outline: 1px solid currentColor; outline-offset: 3px; }
+.route-strip i { width: 2.3rem; height: 1px; background: #b19685; }
+.overlook { position: relative; isolation: isolate; }
+.lake-scene { position: absolute; inset: -8rem 0 -1px; pointer-events: none; z-index: -1; overflow: clip; background: linear-gradient(transparent 15%,#8f6a6a 43%,var(--ink) 86%); }
+.lake-scene img { position: absolute; inset: auto 0 0; width: 100%; height: 100%; object-fit: cover; object-position: 58% bottom; max-width: none; }
+.lake-scene::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg,rgba(15,23,37,.92),rgba(17,26,38,.82) 33%,transparent 70%),linear-gradient(0deg,var(--ink) 0%,transparent 20%); mask-image: linear-gradient(transparent,black 18%); }
+.overlook-content { padding-block: clamp(5rem,8vw,8rem) 6rem; }
+.overlook h2,.trail h2,.field-notes h2 { margin-block: .75rem 1.7rem; }
+.overlook-copy { max-width: 31rem; border-left: 1px solid #a792835c; padding-left: 1.45rem; }
+.overlook-copy .atlas-label { color: var(--gold); font-size: .76rem; }
+.overlook h3 { font: 400 clamp(1.5rem,2.1vw,2rem)/1.23 var(--display); margin-top: .45rem; }
+.overlook-copy .institution { font-weight: 600; margin: .45rem 0 .75rem; color: #f2d2a9; }
+.overlook-copy p { color: #f0e9e6; }
+.education { margin-top: 1.6rem; }
+.trail { background-color: var(--ink); position: relative; isolation: isolate; }
+.trail::before,.field-notes::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url('{{ (resources.Get "journey/contours.svg").RelPermalink }}') top right / 78rem auto repeat-y; opacity: .6; mask-image: linear-gradient(transparent,black 12%,black 85%,transparent); }
+.trail-layout { display: grid; grid-template-columns: 4fr 6fr; gap: clamp(1.5rem,6vw,7rem); align-items: start; padding-block: 5rem 4rem; }
+.trail-title { position: sticky; top: 8rem; }
+.trail-title > p:not(.atlas-label) { max-width: 26rem; color: var(--muted); }
+.trail-title .trail-hint { margin-top: 1.5rem; max-width: 21rem; font-size: .9rem; }
+.trail-sign { display: flex; gap: 1rem; align-items: center; color: #d9c3a6; }
+.trail-sign::after { content: ""; flex: 1; height: 1px; background: #68594f; }
+.credential-path { --swing: 4rem; --radius: 4.25rem; padding: 0; margin: .9rem 0 1.8rem; list-style: none; }
+.credential-path li { position: relative; display: grid; min-height: 10.4rem; align-items: center; }
+.credential-path li:nth-child(even) { padding-left: var(--swing); }
+.credential-path li:not(:last-child)::before {
+  position: absolute; content: ""; top: 50%; height: 101%; left: var(--radius); width: var(--swing);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='160' viewBox='0 0 64 160' preserveAspectRatio='none'%3E%3Cpath d='M0 0C0 95 64 65 64 160' fill='none' stroke='%23a99068' stroke-width='2' stroke-dasharray='4 4'/%3E%3C/svg%3E") center / 100% 100%;
+}
+.credential-path li:nth-child(even)::before { transform: scaleX(-1); }
+.milestone { display: flex; gap: clamp(1.15rem,2vw,2rem); align-items: center; position: relative; }
+.coin-stage { --diameter: 8.5rem; --half-depth: .39rem; width: var(--diameter); height: var(--diameter); flex: none; position: relative; perspective: 38rem; border-radius: 50%; touch-action: pan-y pinch-zoom; user-select: none; }
+.coin-hit { position: absolute; inset: 0; z-index: 1; border-radius: 50%; cursor: grab; touch-action: pan-y pinch-zoom; }
+.coin-hit:active { cursor: grabbing; }
+.coin { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(var(--tilt,9deg)) rotateY(var(--turn,-15deg)); }
+.coin-stage.setting-view .coin { transition: transform .32s ease-out; }
+.coin-face { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 50%; backface-visibility: hidden; overflow: hidden; }
+.coin-front { transform: translateZ(var(--half-depth)); background: linear-gradient(135deg,#fff8e8,#c9bb9b 85%); border: .36rem solid #c79b63; box-shadow: inset 0 0 0 2px #775934,inset 0 0 0 4px #ece0bd,inset 2px 3px 9px 4px #6c523969; }
+.coin-front img { width: 72%; height: 72%; object-fit: contain; pointer-events: none; }
+.coin-edge { position: absolute; inset: 0; transform-style: preserve-3d; }
+.coin-edge i { position: absolute; top: 50%; left: 50%; width: calc(var(--diameter)*.1 + 1px); height: calc(var(--half-depth)*2 + .5px); transform: translate(-50%,-50%) rotateZ(var(--angle)) translateY(calc(var(--diameter)*-.4976)) rotateX(90deg); background: repeating-linear-gradient(90deg,#644627 0 1px,#b08b53 1px 2px,#84613e 2px 3px); }
+.coin-back { transform: rotateY(180deg) translateZ(var(--half-depth)); border: .32rem double #edc995; background: #564632; color: #fff5dd; text-align: center; line-height: 1.08; padding: .75rem; box-shadow: inset 0 0 0 2px #927856; }
+.coin-back b { font: 400 1.03rem/1.06 var(--display); margin: .23rem 0; }
+.coin-back small,.coin-back em { font-size: .75rem; font-style: normal; }
+.coin-status { color: #e8c699; font-size: .75rem; letter-spacing: .12em; }
+.coin-status span { color: #989b94; padding-inline: .12rem; }
+.coin-caption h4 { font: 400 clamp(1.35rem,2.15vw,1.95rem)/1.12 var(--display); margin: .35rem 0; text-wrap: pretty; }
+.coin-actions { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+.coin-actions button,.field-link { color: #e9c79d; text-decoration: underline; text-decoration-color: #8c7a63; text-underline-offset: .3em; }
+.coin-actions button { font-size: .84rem; min-height: 2.6rem; }
+.coin-actions button:hover,.field-link:hover { color: #fff5e4; }
+.study-stop .milestone { margin-top: 1.25rem; padding: 1.15rem; border: 1px dashed #8298a3; background: #192b35; border-radius: .35rem; }
+.studying .coin-status { color: #b1d9d6; }
+.studying .coin-front { border-color: #8997a2; }
+.studying .coin-front img { width: 65%; height: 65%; margin-bottom: .8rem; }
+.front-status { position: absolute; bottom: 9%; background: #273c4b; border-radius: 1rem; padding: .15rem .42rem; font-size: .75rem; font-weight: 650; line-height: 1.2; }
+@keyframes arrive { from { transform: translateY(.6rem); } to { transform: none; } }
+@media (prefers-reduced-motion: no-preference) { .milestone.arrived .coin-stage { animation: arrive .5s ease-out; } }
+.field-notes { position: relative; isolation: isolate; background: linear-gradient(var(--ink),#111c26 40%,#101923); }
+.field-notes::before { opacity: .28; }
+.field-notes section { padding-block: clamp(3rem,6vw,6rem); border-top: 1px solid var(--line); }
+.projects-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(1.5rem,5vw,6rem); }
+.projects-list article { padding: 1.1rem 0 0; border-top: 2px solid #aa8b69; }
+.projects-list h3,.journal-entry h3 { font: 400 clamp(1.5rem,2.4vw,2.25rem)/1.16 var(--display); letter-spacing: -.025em; }
+.projects-list h3 { margin: .65rem 0 .8rem; }
+.projects-list .atlas-label,.entry-date,.journal-tags { color: #b1c7c9; }
+.projects-list p:not(.atlas-label),#connect > p:not(.atlas-label) { color: var(--muted); max-width: 35rem; }
+.field-link { font-weight: 600; display: inline-block; padding-block: .65rem; }
+.journal-entry { display: grid; grid-template-columns: 12rem 1fr; gap: 1.3rem; padding-block: 1.8rem; border-top: 1px solid var(--line); }
+.journal-entry .entry-date { padding-top: .35rem; }
+.journal-tags,.journal-links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+.journal-tags a { padding-block: .3rem; font-size: .84rem; }
+.journal-tags { margin-top: .6rem; }
+.journey #site-footer { border-top: 1px solid var(--line); }
+@media (max-width: 900px) {
+  .journey-wrap { width: 90%; }
+  .journey-bar { gap: .65rem; min-height: 4rem; flex-wrap: wrap; }
+  .journey-desktop { display: none; }
+  .journey-menu { display: block; }
+  .journey-menu summary { display: flex; gap: .5rem; align-items: center; min-height: 2.75rem; cursor: pointer; list-style: none; }
+  .journey-menu summary::-webkit-details-marker { display: none; }
+  .journey-menu nav { position: absolute; top: 4rem; inset-inline: 0; background: #19202c; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: repeat(3,1fr); padding: .5rem 5%; }
+  .journey-menu a { padding: .7rem .25rem; }
+  .journey-header:has(details[open]) { padding-bottom: 6.5rem; }
+  .journey-home:has(details[open]) { scroll-padding-top: 11rem; }
+  .trail-layout { grid-template-columns: 1fr 1.5fr; gap: 1.5rem; }
+  .credential-path { --swing: 1.6rem; }
+}
+@media (max-width: 700px) {
+  .vegas { min-height: max(40rem,82svh); align-content: start; }
+  .vegas-content { padding-block: 3.1rem 12rem; }
+  .vegas-scene { bottom: -5rem; }
+  .vegas-view { object-position: 77% bottom; height: 68%; bottom: 0; }
+  .vegas-scene { background: #161c35; mask-image: linear-gradient(black 82%,transparent); }
+  .vegas-shade { background: linear-gradient(180deg,#171d35 5%,#171d35 27%,#171d35d9 44%,#171d3545 60%,transparent 72%,#151d2b99 100%),linear-gradient(90deg,#151b3088,transparent 75%); }
+  .vegas h1 { font-size: clamp(3rem,10.8vw,4.9rem); margin: 1.15rem 0; }
+  .vegas h1 span { font-size: 1.95rem; }
+  .vegas-bio { font-size: 1.05rem; max-width: 29rem; }
+  .vegas .vegas-note { font-size: 1rem; max-width: 25rem; }
+  .route-strip { bottom: .75rem; }
+  .route-strip nav { background: #131c29db; border-radius: .22rem; padding: 0 .65rem; gap: .45rem; }
+  .route-strip i { width: 1.35rem; }
+  .overlook-content { padding-block: 4.5rem 8rem; }
+  .lake-scene { inset-block-start: -3.5rem; }
+  .lake-scene img { object-position: 68% bottom; height: 73%; }
+  .lake-scene::after { background: linear-gradient(180deg,transparent,#1c2332f2 14%,#1a2432e8 50%,transparent 83%,var(--ink)),linear-gradient(90deg,#13203477,transparent); mask-image: none; }
+  .overlook-copy { max-width: 30rem; }
+  .trail-layout { display: block; padding-block: 2.5rem; }
+  .trail-title { position: static; margin-bottom: 2rem; }
+  .credential-path { --swing: clamp(.75rem,4vw,2rem); --radius: 3.8rem; }
+  .coin-stage { --diameter: 7.6rem; }
+  .milestone { gap: 1rem; }
+  .trail-title .trail-hint { max-width: none; }
+  .projects-list { grid-template-columns: 1fr; }
+  .journal-entry { display: block; }
+  .journal-entry .entry-date { padding: 0 0 .65rem; }
+}
+@media (max-width: 400px) {
+  .journey-brand { font-size: 1rem; gap: .45rem; }
+  .vegas-actions { gap: .5rem; }
+  .atlas-button { padding: .75rem .68rem; font-size: .84rem; }
+  .vegas-actions .atlas-button svg { width: .9rem; }
+  .credential-path li:nth-child(even) { padding-left: .75rem; }
+  .study-stop .milestone { flex-direction: column; align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .journey *, .journey *::after, .journey *::before { scroll-behavior: auto !important; animation-duration: 0s !important; transition-duration: 0s !important; }
+}
+@media (min-width: 701px) {
+  .vegas-view { object-position: right 57%; transform-origin: right center; }
+}
+.journey #scroll-to-top a { color: var(--gold); background: #1b2734; border: 1px solid #7d7063; }
+.journey #scroll-to-top.opacity-0 { visibility: hidden; }
+.project-plate { width: 100%; height: 7.6rem; margin-bottom: 1.4rem; border-radius: .2rem; }
+.projects-list article { border: 0; }
+.trail::before {
+  background: url('{{ (resources.Get "journey/trail-terrain.svg").RelPermalink }}') center / 100% 100% no-repeat;
+  opacity: 1; mask-image: none;
+}
+@media (max-width: 700px) {
+  .trail::before { background-size: max(100%,44rem) 100%; background-position: 46% center; }
+}
+.credential-path li {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 10.4rem;
+  overflow-clip-margin: 12px;
+}

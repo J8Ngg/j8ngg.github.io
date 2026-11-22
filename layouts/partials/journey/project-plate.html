@@ -1,0 +1,24 @@
+<svg class="project-plate" viewBox="0 0 520 126" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+{{ if eq . "router" }}
+  <rect width="520" height="126" fill="#25323b"/>
+  <g stroke="#56605e" stroke-width=".65">
+    <path d="M0 115 177 22l205 104M0 81l154-81m-66 126L328 0M206 126 446 0M324 126 240 0M499 126 258 0M520 74 380 0"/>
+    <path d="m55 111 18-9m-8 14-2-16m374-78 18-9m-8 14-2-16"/>
+  </g>
+  <g stroke="#dfb88b" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#24313c" d="m153 82 69-37 150 18-67 44z"/><path fill="#152532" d="m153 82 152 25 67-44-1 10-65 44-151-25z"/>
+    <path d="m177 78 42-23 122 15M178 82l124 20 45-30" opacity=".6"/>
+    <path fill="#2d3941" d="m216 53-5-36 3-2 7 36zm60 6 6-45 3-1-5 47zm68 7 14-42 3-1-13 43z"/>
+    <path d="m171 87 4 .8m4 .8 4 .8m4 .8 4 .8m4 .8 4 .8m4 .8 4 .8" stroke="#acdcc8" stroke-width="2"/>
+  </g>
+{{ else }}
+  <rect width="520" height="126" fill="#1e3439"/>
+  <g stroke="#365456" stroke-width="1"><path d="M0 30q86 25 129-4t98-33m-227 48q90 27 137-4t110-33m-247 50q90 27 142-5t127-32m75 109q43-63 101-58t91-35m-174 93q42-54 91-48t91-34m-164 85q49-46 84-41t86-29"/></g>
+  <g transform="translate(238 3) rotate(-11 40 60) skewX(12)" stroke="#a0c8bc">
+    <rect x="-43" y="-13" width="150" height="150" rx="1" fill="#1e3238"/>
+    {{ range seq 1 9 }}<path d="M{{ sub (mul . 15) 43 }} -13v150 M-43 {{ sub (mul . 15) 13 }}h150" opacity=".48" stroke-width=".7"/>{{ end }}
+    <g fill="#cfa676" stroke="none"><rect x="3" y="18" width="12" height="42" rx="5"/><rect x="48" y="78" width="42" height="12" rx="5"/></g>
+    <g fill="none" stroke="#dbbc8c"><circle cx="39" cy="69" r="8"/><circle cx="39" cy="69" r="3"/><path d="M39 56v7m0 12v7m6-13h7m-26 0h7"/></g>
+  </g>
+{{ end }}
+</svg>

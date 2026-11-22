@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale | default "en" }}" class="dark journey-home" data-default-appearance="dark">
+  {{ partial "head.html" . }}
+  {{ partialCached "init.html" . }}
+  <body class="journey" id="the-top">
+    <a class="journey-skip" href="#main-content">Skip to main content</a>
+    {{ partial "journey/header.html" . }}
+    <main id="main-content">
+      {{ partial "home/custom.html" . }}
+      {{ if site.Params.footer.showScrollToTop }}{{ partial "scroll-to-top.html" . }}{{ end }}
+    </main>
+    <div class="journey-wrap">{{ partial "footer.html" . }}</div>
+    {{ if site.Params.enableSearch }}{{ partial "search.html" . }}{{ end }}
+  </body>
+</html>

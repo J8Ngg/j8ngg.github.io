@@ -1,0 +1,34 @@
+<div class="field-notes">
+  <div class="journey-wrap">
+    <section id="projects" aria-labelledby="project-title">
+      <p class="atlas-label brass">{{ partial "journey/symbol.html" "folder" }} My work</p>
+      <h2 id="project-title">Featured projects</h2>
+      <div class="projects-list">
+        {{ with .Site.GetPage "/posts/tp-link-archer-c7-v5-firmware-analysis-part-1" }}
+        <article>{{ partial "journey/project-plate.html" "router" }}<p class="atlas-label">Embedded Linux · Firmware</p><h3><a href="{{ .RelPermalink }}">Inside the TP-Link Archer C7 v5</a></h3>
+        <p>I started with a stock router image and followed it from acquisition and integrity checks to the files and services inside.</p>
+        <a class="field-link" href="{{ .RelPermalink }}">Read the series</a></article>{{ end }}
+        <article>{{ partial "journey/project-plate.html" "board" }}<p class="atlas-label">TypeScript · Browser app</p><h3><a href="https://jonathan-garcia.dev/sea-battle-solver/">Sea Battle Solver</a></h3>
+        <p>I built a second screen for GamePigeon Sea Battle. Record a hit or a miss, and it checks possible fleet placements to help pick the next shot.</p>
+        <a class="field-link" href="https://jonathan-garcia.dev/sea-battle-solver/">Open the solver</a></article>
+      </div>
+    </section>
+    <section id="writing" aria-labelledby="writing-title">
+      <p class="atlas-label brass">Research log</p><h2 id="writing-title">Technical writing</h2>
+      {{ range first (site.Params.homepage.showRecentItems | default 5) (where site.RegularPages.ByDate.Reverse "Type" "in" site.Params.mainSections) }}
+        <article class="journal-entry"><p class="entry-date"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 02, 2006" }}</time></p>
+          <div><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+          <div class="journal-tags">{{ range .GetTerms "tags" }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</div></div>
+        </article>
+      {{ end }}
+      <div class="journal-links"><a class="field-link" href="{{ relref . "/posts" }}">Browse all posts</a><a class="field-link" href="{{ relref . "/tags" }}">Browse tags</a></div>
+    </section>
+    <section id="connect" aria-labelledby="connect-title">
+      <p class="atlas-label brass">Connect</p><h2 id="connect-title">Thanks for stopping by.</h2>
+      <p>I'm always learning, building, and documenting what I find.</p>
+      <nav class="connect-links" aria-label="Social profiles">{{ range site.Params.Author.links }}{{ range $name,$url := . }}
+        <a class="atlas-button" href="{{ $url }}" rel="me">{{ partial "icon.html" $name }}{{ index (dict "github" "GitHub" "linkedin" "LinkedIn") $name | default ($name | title) }}</a>
+      {{ end }}{{ end }}</nav>
+    </section>
+  </div>
+</div>
