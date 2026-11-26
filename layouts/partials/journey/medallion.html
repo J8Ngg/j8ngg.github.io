@@ -13,7 +13,7 @@
   </div>
   <div class="coin-caption">
     <p class="coin-status">{{ .issuer }} <span> / </span> {{ .status }}</p>
-    <h4 id="{{ $id }}">{{ .name }}{{ with .short }} ({{ . }}){{ end }}</h4>
+    <h4 id="{{ $id }}">{{ if .showIssuerInTitle }}{{ .issuer }} {{ end }}{{ .name }}{{ with .short }} ({{ . }}){{ end }}</h4>
     <div class="coin-actions" hidden><button type="button" data-flip aria-label="Show reverse of {{ $label }}, {{ .status }}">Show reverse</button><button type="button" data-reset aria-label="Reset view of {{ $label }}">Reset view</button></div>
   </div>
 </article>

@@ -54,9 +54,12 @@
       <ol class="credential-path">
         {{ range where $j.certifications "status" "Earned" }}<li>{{ partial "journey/medallion.html" . }}</li>{{ end }}
       </ol>
-      <div class="study-stop"><h3 class="trail-sign">Currently studying</h3>
-        {{ range where $j.certifications "status" "In Progress" }}{{ partial "journey/medallion.html" . }}{{ end }}
-      </div></div>
+      {{ with where $j.certifications "status" "In Progress" }}
+        <div class="study-stop"><h3 class="trail-sign">Currently studying</h3>
+          {{ range . }}{{ partial "journey/medallion.html" . }}{{ end }}
+        </div>
+      {{ end }}
+      </div>
     </div>
   </section>
 </div>
